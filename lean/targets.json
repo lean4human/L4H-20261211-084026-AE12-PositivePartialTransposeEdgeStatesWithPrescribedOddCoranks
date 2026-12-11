@@ -24,6 +24,30 @@
           "value": "若答案为肯定，就能确定在两个值域的必要条件允许的最小余秩和处，局部维数为二是这些奇数余秩对无法实现的唯一例外。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions zero and one admit no pairs. Dimension two has one admissible pair, whose realization is impossible by the cited two-qubit separability criterion.",
+        "correspondence": {
+          "conclusion": "For each admissible pair, a normalized positive partial transpose edge state with the prescribed exact ranks exists if and only if the common local dimension is at least three.",
+          "correspondence": "The two rank formulas implement the prescribed coranks. Matrix-vector multiplication preimages express the range conditions. For dimension two the cited separability criterion gives the exclusion used in the equivalence.",
+          "definitions": "The source uses ordered operator ranks, first-factor partial transpose and exclusion of a product vector with its partial conjugate in the two actual ranges.",
+          "hypotheses": "Each index is a natural number. The first corank is odd, at least one and strictly smaller than the common local dimension.",
+          "reviewer": "site-review-zDyNViRIhVnDqf0afeJxeTfrU9Ry_WnueXf104WIp4I",
+          "scope": "The open problem is realizability of this equal-dimension family by any qualifying state. Conjecture Six dot Four independently asks for successful parameters in a particular first-corank-one construction.",
+          "source_statement": "Section Two, pages two and three, defines property A and asks whether it holds for the equal-dimension quadruplets after Equation Two."
+        },
+        "dependencies": "The first-factor partial transpose and range criterion specify the state. The cited two-qubit separability result gives the threshold exclusion. Equation Two is a necessary condition used to select the admissible family.",
+        "domains": "Natural dimension and corank indices, finite complex matrices indexed by two local coordinates, and complex vectors on each local factor.",
+        "evidence": {
+          "audit_sha256": "511b1bc73fe8db8b0cfd47a249e87f059ccc29dce45df7963422569e73b893b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf076a7bffc18dbe2d06579ea1e4fbdd94711904e8e5d055b465671ed98a49ea"
+        },
+        "nonvacuity": "There are admissible pairs in dimensions three and four. First corank three in dimension four requires both ranks to be thirteen and lies outside the first-corank-one theorem.",
+        "preparer": "site-publication-64ac287f504c8400d1f7cfffb5fcf4b61055e73e",
+        "reviewer": "site-review-zDyNViRIhVnDqf0afeJxeTfrU9Ry_WnueXf104WIp4I",
+        "source_sha256": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd",
+        "target_digest": "713de2e0cb3ad227e45f4e49cf88460f8814908929c746dd525487c78d77d9ef"
+      },
       "source": {
         "authors": [
           "Jinwon Choi",
@@ -36,7 +60,7 @@
         "revision": "64ac287f504c8400d1f7cfffb5fcf4b61055e73e",
         "sha256": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "713de2e0cb3ad227e45f4e49cf88460f8814908929c746dd525487c78d77d9ef"
     }
   }
