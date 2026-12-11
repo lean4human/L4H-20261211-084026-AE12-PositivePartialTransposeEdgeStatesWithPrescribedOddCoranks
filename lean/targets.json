@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-084026-AE12-PositivePartialTransposeEdgeStatesWithPrescribedOddCoranks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ and $k$ be natural numbers with $1\\le k<n$ and $k$ odd. Put $\\ell=2n-k-2$. Is $n\\ge3$ necessary and sufficient for the existence of an $n\\otimes n$ PPT entangled edge state $\\rho$ with coranks $(k,\\ell)$? The required bi-rank is\n\n$$\\bigl(n^2-k,\\ n^2-\\ell\\bigr)=\\bigl(n^2-k,\\ n^2-2n+k+2\\bigr).$$\n\nThe source's family of quadruplets includes $(n,k)=(2,1)$. The introduction records that every $2\\otimes2$ PPT state is separable, so that case is impossible. The question is whether existence holds for every remaining pair.",
+          "title": "PPT edge states with prescribed odd coranks",
+          "value": "An affirmative answer would identify equal local dimension two as the only exception to realizing these pairs of odd coranks at the minimum corank sum allowed by the necessary condition on pairs of ranges."
+        },
+        "zh": {
+          "statement": "设 $n,k$ 为自然数，$1\\le k<n$，且 $k$ 为奇数。令 $\\ell=2n-k-2$。存在一个余秩对为 $(k,\\ell)$ 的 $n\\otimes n$ PPT 纠缠边缘态 $\\rho$，其充要条件是否为 $n\\ge3$？所要求的双秩为\n\n$$\\bigl(n^2-k,\\ n^2-\\ell\\bigr)=\\bigl(n^2-k,\\ n^2-2n+k+2\\bigr).$$\n\n原文的四元组族包括 $(n,k)=(2,1)$。引言指出所有 $2\\otimes2$ 的 PPT 态都是可分态，因此这一组无法实现。问题在于其余每一组是否都能实现。",
+          "title": "指定奇数余秩的 PPT 边缘态",
+          "value": "若答案为肯定，就能确定在两个值域的必要条件允许的最小余秩和处，局部维数为二是这些奇数余秩对无法实现的唯一例外。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jinwon Choi",
+          "Young-Hoon Kiem",
+          "Seung-Hyeok Kye"
+        ],
+        "locator": "Section Two, pages two and three of the arXiv version, property A and the paragraph crossing the page break after Equation Two.",
+        "path": "README.md",
+        "prior_credit": "Choi, Kiem and Kye ask the realizability question for equal local dimensions after citing the necessary condition of Kiem, Kye and Lee. The exclusion in local dimension two follows from the separability criterion of the Horodeckis cited in the introduction. The authors verify the corank-one case through local dimension one thousand. The accepted Trureturing formalization of their corank-one conjecture supplies that case in all equal local dimensions at least three.",
+        "revision": "64ac287f504c8400d1f7cfffb5fcf4b61055e73e",
+        "sha256": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd"
+      },
+      "state": "preparing",
+      "target_digest": "713de2e0cb3ad227e45f4e49cf88460f8814908929c746dd525487c78d77d9ef"
+    }
+  }
 }
