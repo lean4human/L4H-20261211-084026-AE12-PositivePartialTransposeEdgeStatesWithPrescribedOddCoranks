@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimensions zero and one admit no index pair. Dimension two admits exactly the pair with first corank one.",
+      "clause": "indexed-family",
+      "conclusion": "The consequent concerns realizability for the particular pair selected by the two universal quantifiers.",
+      "definitions": "The first index is the common local dimension and the second index is the original operator corank.",
+      "dependencies": "The indexing comes from the equal-dimension family below Equation Two and introduces no construction hypothesis.",
+      "hypotheses": "The lower bound includes one, the upper bound is strict, and oddness is imposed on the first corank.",
+      "nonvacuity": "The pairs with dimensions three and four and with first coranks one and three respectively meet the indexing conditions.",
+      "quantifiers": "Both natural numbers are universally quantified before the admissibility implications and the existential witness.",
+      "scope_and_credit": "Choi, Kiem and Kye explicitly ask about this family in Section Two of their paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In local dimension two the candidate would have size four by four. The state and edge requirements exclude it.",
+      "clause": "state-existence",
+      "conclusion": "Property A asks for an actual edge state with the ordered ranks for each indexed quadruplet.",
+      "definitions": "Row and column indices are pairs of finite indices for the two local factors. Matrix entries are complex.",
+      "dependencies": "Property A on page two specifies the state witness. Section One supplies the partial transpose and edge definitions.",
+      "hypotheses": "The common local dimension is fixed before the matrix is chosen. The following conditions make it a state.",
+      "nonvacuity": "The matrix domain exists for each admissible pair. Normalization and the rank requirements make existence substantive.",
+      "quantifiers": "For each admissible pair the existential quantifier may select its own matrix. Every conjunct uses that same witness.",
+      "scope_and_credit": "The witness ranges over all qualifying states and has no phase or determinant-root constraint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two the ranks are three and three. In dimension four at first corank three they are thirteen and thirteen.",
+      "clause": "ordered-ranks",
+      "conclusion": "The equations fix the rank of the operator first and that of its partial transpose second, in the order of property A.",
+      "definitions": "Each corank is the square of the common local dimension minus the corresponding rank.",
+      "dependencies": "The index bounds ensure the prescribed rank formulas are ordinary differences even when expressed using natural-number subtraction.",
+      "hypotheses": "The index bounds give a dimension of at least two and keep both coranks strictly below the total dimension.",
+      "nonvacuity": "For each admissible pair the two prescribed ranks are positive and within the matrix dimension.",
+      "quantifiers": "Both rank equations apply to the same witness and its partial transpose for each admissible index pair.",
+      "scope_and_credit": "The first-corank-one theorem in the paper and the later formal result cover that subfamily only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero matrix. The original rank is also positive throughout the indexed family.",
+      "clause": "trace-and-positivity",
+      "conclusion": "A witness is a density operator. A nonzero positive witness can be divided by its positive trace.",
+      "definitions": "Trace is the sum of diagonal entries. Positive semidefiniteness over the complex numbers includes Hermitian symmetry.",
+      "dependencies": "This uses the state convention in Section One. Positive scaling commutes with partial transpose.",
+      "hypotheses": "The original matrix must be normalized and positive semidefinite. The conjunction also tests partial-transpose positivity.",
+      "nonvacuity": "Normalization is available for any nonzero positive semidefinite candidate and preserves ranks, ranges and both positivity tests.",
+      "quantifiers": "Both normalization and original positivity apply to the existential matrix chosen for the admissible pair.",
+      "scope_and_credit": "Trace one fixes a representative of the same positive ray and preserves the existential scope of property A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same exchange works in dimension two. Applying it twice restores every entry.",
+      "clause": "partial-transpose",
+      "conclusion": "The resulting matrix is the first-factor partial transpose in the positivity, second rank and second range tests.",
+      "definitions": "The first coordinates of the row and column are exchanged, while the two second coordinates stay in place.",
+      "dependencies": "Section One defines transpose on the first factor, and Section Two describes this same operation as block-wise transpose.",
+      "hypotheses": "Both row and column index pairs use the finite index type from the two equal local dimensions.",
+      "nonvacuity": "The entry rule applies to every candidate, independently of whether it is invertible, normalized or positive.",
+      "quantifiers": "The local definition determines every entry of the transformed matrix from the single candidate matrix.",
+      "scope_and_credit": "The authors use this convention on pages one and three. Both translations preserve the two paired indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension two the two positivity conditions imply separability by the cited criterion.",
+      "clause": "ppt",
+      "conclusion": "The second positivity predicate adds the condition on the partial transpose stated in the paper.",
+      "definitions": "PPT requires positive semidefiniteness of both the matrix and its first-factor partial transpose.",
+      "dependencies": "The mathematical meaning comes from the Introduction. The Lean predicates operate on the matrices themselves.",
+      "hypotheses": "The earlier trace and domain requirements still apply. The same partial transpose enters the rank and range tests.",
+      "nonvacuity": "Normalized product states meet the positivity tests. The independent edge condition excludes them from the target witnesses.",
+      "quantifiers": "Both positivity tests apply to each witness. The partial transpose is already determined by that witness.",
+      "scope_and_credit": "The two positivity tests express the PPT portion of the original state requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero factors provide no counterexample to edgehood. A PPT witness in dimension two would be separable and supply a prohibited pair.",
+      "clause": "edge-and-entanglement",
+      "conclusion": "The forbidden conjunction is the range test for edgehood. Separability supplies such a pair by the cited criterion.",
+      "definitions": "Tensor coordinates multiply the factor coordinates. The star conjugates the first complex coordinate, leaving the second unchanged.",
+      "dependencies": "The edge definition and the range implication for separable states are on page one. They entail the claimed entanglement.",
+      "hypotheses": "Both factor vectors are separately nonzero. Over the complex numbers this exactly makes their tensor product nonzero.",
+      "nonvacuity": "Existential preimages express membership in the actual matrix ranges without a surjectivity assumption.",
+      "quantifiers": "The negation covers existence of one pair of nonzero factors with both range memberships. The two preimages can differ.",
+      "scope_and_credit": "The edge predicate follows Choi, Kiem and Kye. The entanglement implication uses the cited range criterion of Paweł Horodecki.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions zero and one have no admissible pairs. The only pair in dimension two is impossible by PPT separability.",
+      "clause": "iff-and-low-dimension",
+      "conclusion": "Existence implies the dimension bound by the known obstruction. The reverse implication asks for all remaining pairs.",
+      "definitions": "Existence is property A evaluated on the prescribed coranks. The dimension bound is the proposed criterion for existence.",
+      "dependencies": "The threshold uses the original index bounds, the two-qubit separability fact and the edge criterion.",
+      "hypotheses": "The original indices include one pair in dimension two, whose realization the cited separability criterion excludes.",
+      "nonvacuity": "The family has admissible pairs at and above dimension three, including first corank three in dimension four.",
+      "quantifiers": "The equivalence is inside the universal quantifiers and after the three indexing implications, so it applies to each admissible pair.",
+      "scope_and_credit": "The equivalence expresses the outstanding existence question while retaining the known boundary and crediting the Horodeckis.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf076a7bffc18dbe2d06579ea1e4fbdd94711904e8e5d055b465671ed98a49ea",
+  "repository": "lean4human/L4H-20261211-084026-AE12-PositivePartialTransposeEdgeStatesWithPrescribedOddCoranks",
+  "reviewer_operation": "site-review-zDyNViRIhVnDqf0afeJxeTfrU9Ry_WnueXf104WIp4I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement retains each natural index pair from the question after Equation Two, with both ordered ranks from property A. The state predicates express positive partial transpose and edgehood as in the Introduction. The cited two-qubit separability criterion settles the only admissible pair below local dimension three. Consequently the equivalence captures the open existence direction at every remaining pair. The phase construction conjecture and two-by-four rank classification are separate questions.",
+  "source_digest": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd",
+  "target_id": "proposition"
+}

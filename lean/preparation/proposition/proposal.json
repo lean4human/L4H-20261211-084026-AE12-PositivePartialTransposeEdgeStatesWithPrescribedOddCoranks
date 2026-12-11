@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ and $k$ be natural numbers with $1\\le k<n$ and $k$ odd.",
+      "id": "indexed-family",
+      "lean_fragment": "∀ n k : ℕ, 1 ≤ k → k < n → Odd k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "existence of an $n\\otimes n$ PPT entangled edge state $\\rho$ with coranks $(k,\\ell)$",
+      "id": "state-existence",
+      "lean_fragment": "((∃ ρ : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\bigl(n^2-k,\\ n^2-\\ell\\bigr)=\\bigl(n^2-k,\\ n^2-2n+k+2\\bigr).$$",
+      "id": "ordered-ranks",
+      "lean_fragment": "ρ.rank = n * n - k ∧\n        ρΓ.rank = n * n - (2 * n - k - 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ is a positive semidefinite operator of trace one on $\\mathbb C^n\\otimes\\mathbb C^n$.",
+      "id": "trace-and-positivity",
+      "lean_fragment": "ρ.trace = 1 ∧\n        ρ.PosSemidef ∧ ρΓ.PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its partial transpose acts on the first tensor factor, so $(\\rho^\\Gamma)_{(i,j),(p,q)}=\\rho_{(p,j),(i,q)}$.",
+      "id": "partial-transpose",
+      "lean_fragment": "let ρΓ : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n          fun p q => ρ (q.1, p.2) (p.1, q.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is PPT when $\\rho^\\Gamma$ is also positive semidefinite.",
+      "id": "ppt",
+      "lean_fragment": "ρ.PosSemidef ∧ ρΓ.PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A PPT state is an edge state if there are no nonzero $x,y\\in\\mathbb C^n$ with $x\\otimes y\\in\\operatorname{im}\\rho$ and $\\overline{x}\\otimes y\\in\\operatorname{im}\\rho^\\Gamma$. The range criterion implies that such a state is entangled.",
+      "id": "edge-and-entanglement",
+      "lean_fragment": "¬ ∃ x y : Fin n → ℂ,\n          x ≠ 0 ∧ y ≠ 0 ∧\n          (∃ u : Fin n × Fin n → ℂ, ρ.mulVec u = (fun p => x p.1 * y p.2)) ∧\n          (∃ v : Fin n × Fin n → ℂ, ρΓ.mulVec v = (fun p => star (x p.1) * y p.2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source's family of quadruplets includes $(n,k)=(2,1)$. The introduction records that every $2\\otimes2$ PPT state is separable, so that case is impossible. The question is whether existence holds for every remaining pair.",
+      "id": "iff-and-low-dimension",
+      "lean_fragment": "↔ 3 ≤ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64ac287f504c8400d1f7cfffb5fcf4b61055e73e",
+  "reading": {
+    "en": {
+      "contribution": "The formulation gives an exact existence criterion for every admissible pair. It retains the two-qubit obstruction and asks whether each higher-dimensional pair is realizable with the prescribed ordered ranks.",
+      "credit": "Jinwon Choi, Young-Hoon Kiem and Seung-Hyeok Kye pose the question after citing the necessary condition of Kiem, Kye and Lee. The two-qubit exclusion uses the Horodeckis’ separability criterion. The original paper resolves the first-corank-one case through local dimension one thousand. The Trureturing formalization of the separate construction conjecture establishes that case for every local dimension at least three.",
+      "motivation": "The necessary condition on the two ranges singles out pairs of odd coranks with the minimum possible sum. The authors ask whether these pairs can be realized by positive partial transpose entangled edge states in equal local dimensions.",
+      "statement": "Let $n$ and $k$ be natural numbers with $1\\le k<n$ and $k$ odd. Put $\\ell=2n-k-2$. Is $n\\ge3$ necessary and sufficient for the existence of an $n\\otimes n$ PPT entangled edge state $\\rho$ with coranks $(k,\\ell)$? The required bi-rank is\n\n$$\\bigl(n^2-k,\\ n^2-\\ell\\bigr)=\\bigl(n^2-k,\\ n^2-2n+k+2\\bigr).$$\n\nThe source's family of quadruplets includes $(n,k)=(2,1)$. The introduction records that every $2\\otimes2$ PPT state is separable, so that case is impossible. The question is whether existence holds for every remaining pair.",
+      "title": "PPT edge states with prescribed odd coranks"
+    },
+    "zh": {
+      "contribution": "形式化逐对陈述带指定有序双秩的存在性判据，保留已知的两量子比特例外，并明确其余每个合格索引对的可实现性问题。",
+      "credit": "Jinwon Choi、Young-Hoon Kiem 与 Seung-Hyeok Kye 引用 Kiem、Kye 和 Lee 的必要条件后提出本题。两量子比特的排除来自 Horodecki 等人的可分性判据。原论文验证第一余秩为一的情形至局部维数一千。Trureturing 对另一条构造猜想的形式化涵盖每个至少为三的局部维数的这一情形。",
+      "motivation": "关于两个值域的必要条件在余秩和最小时给出一族奇数余秩对。原作者问在两个局部维数相等时，这些余秩对能否由实际的正偏转置纠缠边缘态实现。",
+      "statement": "设 $n,k$ 为自然数，$1\\le k<n$，且 $k$ 为奇数。令 $\\ell=2n-k-2$。存在一个余秩对为 $(k,\\ell)$ 的 $n\\otimes n$ PPT 纠缠边缘态 $\\rho$，其充要条件是否为 $n\\ge3$？所要求的双秩为\n\n$$\\bigl(n^2-k,\\ n^2-\\ell\\bigr)=\\bigl(n^2-k,\\ n^2-2n+k+2\\bigr).$$\n\n原文的四元组族包括 $(n,k)=(2,1)$。引言指出所有 $2\\otimes2$ 的 PPT 态都是可分态，因此这一组无法实现。问题在于其余每一组是否都能实现。",
+      "title": "指定奇数余秩的 PPT 边缘态"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084026-AE12-PositivePartialTransposeEdgeStatesWithPrescribedOddCoranks",
+  "review_scope": {
+    "boundary_cases": "Dimensions zero and one admit no pairs. Dimension two has one admissible pair, whose realization is impossible by the cited two-qubit separability criterion.",
+    "correspondence": {
+      "conclusion": "For each admissible pair, a normalized positive partial transpose edge state with the prescribed exact ranks exists if and only if the common local dimension is at least three.",
+      "correspondence": "The two rank formulas implement the prescribed coranks. Matrix-vector multiplication preimages express the range conditions. For dimension two the cited separability criterion gives the exclusion used in the equivalence.",
+      "definitions": "The source uses ordered operator ranks, first-factor partial transpose and exclusion of a product vector with its partial conjugate in the two actual ranges.",
+      "hypotheses": "Each index is a natural number. The first corank is odd, at least one and strictly smaller than the common local dimension.",
+      "reviewer": "site-review-zDyNViRIhVnDqf0afeJxeTfrU9Ry_WnueXf104WIp4I",
+      "scope": "The open problem is realizability of this equal-dimension family by any qualifying state. Conjecture Six dot Four independently asks for successful parameters in a particular first-corank-one construction.",
+      "source_statement": "Section Two, pages two and three, defines property A and asks whether it holds for the equal-dimension quadruplets after Equation Two."
+    },
+    "dependencies": "The first-factor partial transpose and range criterion specify the state. The cited two-qubit separability result gives the threshold exclusion. Equation Two is a necessary condition used to select the admissible family.",
+    "domains": "Natural dimension and corank indices, finite complex matrices indexed by two local coordinates, and complex vectors on each local factor.",
+    "nonvacuity": "There are admissible pairs in dimensions three and four. First corank three in dimension four requires both ranks to be thirteen and lies outside the first-corank-one theorem.",
+    "preparer": "site-publication-64ac287f504c8400d1f7cfffb5fcf4b61055e73e",
+    "reviewer": "site-review-zDyNViRIhVnDqf0afeJxeTfrU9Ry_WnueXf104WIp4I",
+    "source_sha256": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd",
+    "target_digest": "713de2e0cb3ad227e45f4e49cf88460f8814908929c746dd525487c78d77d9ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jinwon Choi",
+      "Young-Hoon Kiem",
+      "Seung-Hyeok Kye"
+    ],
+    "locator": "Section Two, pages two and three of the arXiv version, property A and the paragraph crossing the page break after Equation Two.",
+    "path": "README.md",
+    "prior_credit": "Choi, Kiem and Kye ask the realizability question for equal local dimensions after citing the necessary condition of Kiem, Kye and Lee. The exclusion in local dimension two follows from the separability criterion of the Horodeckis cited in the introduction. The authors verify the corank-one case through local dimension one thousand. The accepted Trureturing formalization of their corank-one conjecture supplies that case in all equal local dimensions at least three.",
+    "revision": "64ac287f504c8400d1f7cfffb5fcf4b61055e73e",
+    "sha256": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd"
+  },
+  "source_digest": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd",
+  "sources": {
+    "README.md": {
+      "sha256": "9bb5723b180e5fc88433f3589c3ff1de9c42023aa5bb0c983e3302ed6ec327cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder in\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ k → k < n → Odd k →\n    ((∃ ρ : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ,\n        let ρΓ : Matrix (Fin n × Fin n) (Fin n × Fin n) ℂ :=\n          fun p q => ρ (q.1, p.2) (p.1, q.2)\n        ρ.trace = 1 ∧\n        ρ.PosSemidef ∧ ρΓ.PosSemidef ∧\n        ρ.rank = n * n - k ∧\n        ρΓ.rank = n * n - (2 * n - k - 2) ∧\n        ¬ ∃ x y : Fin n → ℂ,\n          x ≠ 0 ∧ y ≠ 0 ∧\n          (∃ u : Fin n × Fin n → ℂ, ρ.mulVec u = (fun p => x p.1 * y p.2)) ∧\n          (∃ v : Fin n × Fin n → ℂ, ρΓ.mulVec v = (fun p => star (x p.1) * y p.2)))\n      ↔ 3 ≤ n)\n",
+    "state": "preparing",
+    "target_digest": "713de2e0cb3ad227e45f4e49cf88460f8814908929c746dd525487c78d77d9ef"
+  },
+  "target_id": "proposition"
+}
